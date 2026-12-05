@@ -1,0 +1,28 @@
+name: Build SP0OFER
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld make
+
+      - name: Build Payload
+        run: |
+          clang -target x86_64-linux-gnu -O2 -fPIC -shared spoofer.c -o spoofer.bin
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spoofer-bin
+          path: spoofer.bin
